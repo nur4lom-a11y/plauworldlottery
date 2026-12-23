@@ -1,0 +1,2 @@
+# plauworldlottery
+Daily Result Chart
