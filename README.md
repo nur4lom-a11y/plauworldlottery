@@ -1,2 +1,2 @@
-# plauworldlottery
+# playworldlottery
 Daily Result Chart
