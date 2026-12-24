@@ -1,0 +1,42 @@
+CREATE TABLE IF NOT EXISTS results (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  result_date DATE NOT NULL,
+  draw_time TIME NOT NULL,
+  sangam CHAR(2) DEFAULT NULL,
+  chetak CHAR(2) DEFAULT NULL,
+  super_result CHAR(2) DEFAULT NULL,
+  mp_deluxe CHAR(2) DEFAULT NULL,
+  bhagya_rekha CHAR(2) DEFAULT NULL,
+  diamond CHAR(2) DEFAULT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY unique_date_time (result_date, draw_time),
+  KEY date_order (result_date, sort_order, draw_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Sample rows transcribed from the supplied screenshot (12-12-2026).
+INSERT INTO results (result_date, draw_time, sangam, chetak, super_result, mp_deluxe, bhagya_rekha, diamond, sort_order) VALUES
+('2026-12-12','09:00:00','17','39','66','12','24','37',1),
+('2026-12-12','09:15:00','15','54','27','64','49','90',2),
+('2026-12-12','09:30:00','40','94','07','54','71','82',3),
+('2026-12-12','09:45:00','29','39','45','23','34','41',4),
+('2026-12-12','10:00:00','07','84','88','13','90','42',5),
+('2026-12-12','10:15:00','32','37','25','04','40','65',6),
+('2026-12-12','10:30:00','52','82','18','79','84','95',7),
+('2026-12-12','10:45:00','47','01','47','82','13','36',8),
+('2026-12-12','11:00:00','37','95','11','10','23','38',9),
+('2026-12-12','11:15:00','75','23','06','25','67','98',10),
+('2026-12-12','11:30:00','40','80','15','29','37','48',11),
+('2026-12-12','11:45:00','12','96','84','61','85','55',12),
+('2026-12-12','12:00:00','25','18','05','74','48','89',13),
+('2026-12-12','12:15:00','37','14','80','97','74','48',14),
+('2026-12-12','12:30:00','21','17','28','35','56','96',15),
+('2026-12-12','12:45:00','60','50','31','64','47','32',16),
+('2026-12-12','13:00:00','34','70','66','41','53','64',17),
+('2026-12-12','13:15:00','94','65','38','23','31','67',18),
+('2026-12-12','13:30:00','05','31','20','79','70','33',19),
+('2026-12-12','13:45:00','76','74','24','16','90','84',20),
+('2026-12-12','14:00:00','78','14','82','24','15','79',21),
+('2026-12-12','14:15:00','19','22','76','30','15','91',22);
